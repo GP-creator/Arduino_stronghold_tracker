@@ -1,0 +1,5 @@
+accessWidener	v2	official
+
+# Expose EyeOfEnder's private flight target so we can read the exact horizontal
+# bearing to the stronghold at throw time (velocity is still zero at ENTITY_LOAD).
+accessible	field	net/minecraft/world/entity/projectile/EyeOfEnder	target	Lnet/minecraft/world/phys/Vec3;

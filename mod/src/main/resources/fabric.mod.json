@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "stronghold_tracker",
+	"version": "${version}",
+	"name": "Stronghold Tracker",
+	"description": "Triangulates Minecraft strongholds from two eye-of-ender throws and reports the result to external hardware over USB serial.",
+	"authors": [
+		"GP-creator"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"environment": "*",
+	"accessWidener": "stronghold_tracker.accesswidener",
+	"entrypoints": {
+		"main": [
+			"com.example.stronghold.StrongholdTrackerMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

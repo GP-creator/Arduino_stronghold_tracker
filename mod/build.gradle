@@ -1,0 +1,97 @@
+plugins {
+	// New unobfuscated-era Loom plugin: does NOT remap Minecraft or mods (26.1+).
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+	// Loom adds the essential maven repositories (Minecraft, Fabric) automatically.
+	mavenCentral()
+
+	// Modrinth maven — hosts Mod Menu (used only for dev-time visual verification).
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/stronghold_tracker.accesswidener")
+
+	mods {
+		"stronghold_tracker" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Serial comms to the Arduino. `implementation` puts it on the compile/dev classpath;
+	// `include` nests it (Jar-in-Jar) so it ships inside the final mod jar.
+	implementation "com.fazecast:jSerialComm:2.11.4"
+	include "com.fazecast:jSerialComm:2.11.4"
+
+	// Dev-only: adds the "Mods" button so the mod can be verified visually in runClient.
+	// localRuntime keeps it out of the published/bundled jar and out of fabric.mod.json depends.
+	localRuntime "maven.modrinth:modmenu:18.0.0-beta.1"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+		// Add repositories to publish to here.
+	}
+}

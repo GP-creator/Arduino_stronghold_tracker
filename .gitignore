@@ -1,0 +1,37 @@
+# Editor / IDE
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+*.launch
+
+# Claude Code local state
+.claude/
+
+# OS junk
+*.DS_Store
+Thumbs.db
+desktop.ini
+
+# Gradle (Fabric mod)
+mod/.gradle/
+mod/build/
+mod/out/
+mod/classes/
+mod/bin/
+mod/run/
+
+# Java crash logs
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Arduino IDE build artifacts (if ever placed alongside the sketch)
+arduino/**/build/
+*.hex
+*.elf
